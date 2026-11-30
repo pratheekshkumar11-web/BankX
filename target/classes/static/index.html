@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankX | Banking Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">B</div>
+            <span>Bank<span class="brand-x">X</span></span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="accounts">
+                <span>▣</span> My Accounts
+            </button>
+
+            <button class="nav-item" data-page="create">
+                <span>＋</span> Create Account
+            </button>
+
+            <button class="nav-item" data-page="deposit">
+                <span>↓</span> Deposit
+            </button>
+
+            <button class="nav-item" data-page="withdraw">
+                <span>↑</span> Withdraw
+            </button>
+
+            <button class="nav-item" data-page="transfer">
+                <span>⇄</span> Transfer Money
+            </button>
+
+            <button class="nav-item" data-page="transactions">
+                <span>▤</span> Transactions
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-card">
+                <div class="support-icon">?</div>
+                <strong>Need assistance?</strong>
+                <p>BankX support is here to help.</p>
+                <button id="supportButton">Contact Support</button>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">BX</div>
+                <div>
+                    <strong>BankX User</strong>
+                    <small>Personal Banking</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Main Area -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">BankX / <span id="breadcrumb">Dashboard</span></p>
+                <h2 id="pageHeading">Dashboard</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="themeButton" title="Toggle theme">☼</button>
+                <div class="avatar top-avatar">BX</div>
+            </div>
+        </header>
+
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <h1>Welcome back! 👋</h1>
+                    <p>Here's an overview of your banking activity.</p>
+                </div>
+
+                <button class="primary-button" data-go="transfer">
+                    ⇄ Quick Transfer
+                </button>
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card balance-card">
+                    <div class="summary-top">
+                        <span>Total Balance</span>
+                        <span class="summary-icon">₹</span>
+                    </div>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <p>Across all your accounts</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-top">
+                        <span>Total Deposits</span>
+                        <span class="summary-icon green">↓</span>
+                    </div>
+                    <h2 id="totalDeposits">₹0.00</h2>
+                    <p class="muted">Recorded deposits</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-top">
+                        <span>Total Withdrawals</span>
+                        <span class="summary-icon orange">↑</span>
+                    </div>
+                    <h2 id="totalWithdrawals">₹0.00</h2>
+                    <p class="muted">Recorded withdrawals</p>
+                </article>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Accounts</h2>
+                    <p>Your available banking accounts</p>
+                </div>
+                <button class="text-button" data-go="accounts">View all →</button>
+            </div>
+
+            <div class="account-grid" id="dashboardAccounts"></div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Your latest account activity</p>
+                </div>
+                <button class="text-button" data-go="transactions">View all →</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Transaction</th>
+                        <th>Account</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="recentTransactions"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Accounts -->
+        <section class="page" id="accounts">
+            <div class="section-heading">
+                <div>
+                    <h2>My Accounts</h2>
+                    <p>Manage your BankX accounts</p>
+                </div>
+                <button class="primary-button" data-go="create">＋ Create Account</button>
+            </div>
+
+            <div class="account-grid" id="allAccounts"></div>
+        </section>
+
+
+        <!-- Create Account -->
+        <section class="page" id="create">
+            <div class="section-heading">
+                <div>
+                    <h2>Open a BankX Account</h2>
+                    <p>Enter customer information to create an account</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="createAccountForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="customerName">Full Name</label>
+                            <input id="customerName" type="text" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmail">Email Address</label>
+                            <input id="customerEmail" type="email" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number</label>
+                            <input id="customerPhone" type="tel" placeholder="Enter phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountType">Account Type</label>
+                            <select id="accountType" required>
+                                <option value="">Choose account type</option>
+                                <option value="SAVINGS">Savings Account</option>
+                                <option value="CURRENT">Current Account</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="initialBalance">Initial Deposit (₹)</label>
+                            <input id="initialBalance" type="number" min="0" step="0.01" value="0" required>
+                        </div>
+
+                        <div class="form-group" id="minimumBalanceGroup">
+                            <label for="minimumBalance">Minimum Balance (₹)</label>
+                            <input id="minimumBalance" type="number" min="0" step="0.01" value="1000">
+                        </div>
+
+                        <div class="form-group hidden" id="overdraftGroup">
+                            <label for="overdraftLimit">Overdraft Limit (₹)</label>
+                            <input id="overdraftLimit" type="number" min="0" step="0.01" value="0">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button form-submit" type="submit">
+                        Create Account
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- Deposit -->
+        <section class="page" id="deposit">
+            <div class="section-heading">
+                <div>
+                    <h2>Deposit Money</h2>
+                    <p>Add money to one of your accounts</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="depositForm">
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="depositAccount">Select Account</label>
+                            <select id="depositAccount" required></select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="depositAmount">Deposit Amount (₹)</label>
+                            <input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button form-submit" type="submit">Deposit Money</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- Withdraw -->
+        <section class="page" id="withdraw">
+            <div class="section-heading">
+                <div>
+                    <h2>Withdraw Money</h2>
+                    <p>Withdraw money from your account</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="withdrawForm">
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="withdrawAccount">Select Account</label>
+                            <select id="withdrawAccount" required></select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="withdrawAmount">Withdrawal Amount (₹)</label>
+                            <input id="withdrawAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button form-submit" type="submit">Withdraw Money</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- Transfer -->
+        <section class="page" id="transfer">
+            <div class="section-heading">
+                <div>
+                    <h2>Transfer Money</h2>
+                    <p>Transfer funds between your BankX accounts</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="transferForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fromAccount">From Account</label>
+                            <select id="fromAccount" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="toAccount">To Account</label>
+                            <select id="toAccount" required></select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="transferAmount">Transfer Amount (₹)</label>
+                            <input id="transferAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button form-submit" type="submit">Transfer Money</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- Transactions -->
+        <section class="page" id="transactions">
+            <div class="section-heading">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Review your banking activity</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Transaction</th>
+                        <th>Account</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="allTransactions"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
